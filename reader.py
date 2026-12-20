@@ -81,7 +81,7 @@ def extract(pages):
         "https://api.tokenfactory.nebius.com/v1/chat/completions",
         json.dumps(body).encode(),
         {
-            "Authorization": "Bearer " + os.environ["NEBIUS_API_KEY"],
+            "Authorization": "Bearer " + os.environ["NEBIUS_API_KEY"].strip(),
             "Content-Type": "application/json",
         },
     )

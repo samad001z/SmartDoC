@@ -16,3 +16,9 @@ The generator prints grounds maintenance 4 × £150, hedge trimming 5 × £64 an
 Run `python -m unittest -v` for workflow assertions. The browser walkthrough also exercises upload, edit, approval, hold, history, paging and JSON download. The examples share a template. They do not measure general accuracy on real suppliers, handwriting or unseen layouts.
 
 To rerun paid inference, back up and move results.json out of docs, then run `python verify.py 6` with the key configured. It skips saved hashes. Check that all six completed before starting the app. Results can differ on rerun.
+
+## Live upload verification
+
+A fresh synthetic PDF uploaded through Vercel returned Alder & Co, INV-8710, issued 2 March 2026 and due 2 April 2026. The test used one live Nebius request. A separate browser run uploaded the bundled Alder PDF, changed a quantity, observed the row warning, selected Hold and reuploaded the same file. It produced an identical-file alert with one multipart request. All six example workflows were checked again.
+
+[Quota tests](../test_quota.py) simulate the private store and model to check hourly, daily and cumulative limits, stale listings, storage failure, invalid input and free sample replay. The production quota was not deliberately exhausted.

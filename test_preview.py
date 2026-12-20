@@ -23,11 +23,18 @@ class Preview(unittest.TestCase):
     def test_isolated_history(self):
         original, resend = self.names[:2]
         fields = self.review(original).json["fields"]
-        history = [{"id": 1, "name": original, "fields": fields, "status": "Approved"}]
+        history = [
+            {
+                "id": 1,
+                "digest": self.review(original).json["digest"],
+                "name": original,
+                "fields": fields,
+                "status": "Approved",
+            }
+        ]
         blocked = self.review(resend, history=history, action="Approved")
         self.assertEqual(blocked.status_code, 409)
         self.assertEqual(self.review(resend).json["issues"], {})
         fields["items"][0]["qty"] = "5"
         edited = self.review(original, fields=fields, action="check")
         self.assertIn("Row 1", edited.json["issues"])
-

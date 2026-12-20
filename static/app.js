@@ -230,7 +230,8 @@ function show(item) {
 async function load(sample, file) {
   if (busy) return;
   const data = new FormData();
-  if (file && file.size > 8 * 1024 ** 2) throw Error("File exceeds 8 MB.");
+  const maxMB = window.previewRequest ? 4 : 8;
+  if (file && file.size > maxMB * 1024 ** 2) throw Error("File exceeds " + maxMB + " MB.");
   if (sample) data.append("sample", sample);
   else data.append("file", file);
   busy = true;
@@ -269,14 +270,12 @@ function ask(title, notice, label, fn, file = false) {
 $("upload").onclick = () =>
   ask(
     "Upload invoice",
-    "PDF (up to 4 pages), JPG or PNG · 8 MB max. Use synthetic data only. New files send page images to Nebius and are saved locally.",
+    window.previewRequest ? "PDF (1-4 pages), JPG or PNG, 4 MB max. Use synthetic or redacted invoices only. Vercel processes your file and sends page images to Nebius for extraction. History clears on reload. Up to 5 live attempts per IP per UTC hour, subject to a shared quota." : "PDF (up to 4 pages), JPG or PNG · 8 MB max. Use synthetic data only. New files send page images to Nebius and are saved locally.",
     "Extract fields",
     () => load(null, $("file").files[0]),
     true,
   );
-if (window.previewRequest) {
-  $("upload").onclick = () => window.open("/demo.mp4", "_blank", "noopener");
-}
+
 async function save(action) {
   show(await api("/invoice/" + doc.id, { action, fields: doc.fields }));
   $("message").textContent =

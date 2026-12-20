@@ -4,6 +4,6 @@
   "buildCommand": "node build-preview.mjs",
   "outputDirectory": "public",
   "functions": {
-    "api/review.py": { "includeFiles": "{samples/**,docs/results.json,reader.py,checks.py}" }
+    "api/review.py": { "maxDuration": 120, "includeFiles": "{samples/**,docs/results.json,reader.py,checks.py,quota.py}" }
   }
 }

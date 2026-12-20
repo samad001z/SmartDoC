@@ -19,6 +19,12 @@ https://github.com/user-attachments/assets/68008c6a-e3da-4926-a95a-c7a4727d7dd8
 > [!TIP]
 > **Reproduce the double-payment risk in under a minute.** In the [preview](https://smartdoc-invoice-review.vercel.app), approve the opening Alder invoice. Choose **Try an example → Resent**. The file and reference have changed, but the warning points back to the original approval. Reload to start again.
 
+### Try your own invoice
+
+Choose **Upload invoice** in the [live reviewer](https://smartdoc-invoice-review.vercel.app). Use synthetic or fully redacted data. Upload a PDF of up to four pages, a JPG or a PNG, up to 4 MB. Vercel processes the document and Nebius receives rendered pages for new files. History stays in this tab until reload. Do not upload confidential supplier or banking details.
+
+The public site allows **5 live attempts per IP per UTC hour**, **20 site-wide per UTC day** and **60 in total** across deployments sharing the same quota store. A failed model call still counts. The six examples, edits and repeat uploads of the same file in one tab need no additional model calls. When live capacity runs out, the examples still work.
+
 ## The problem, in my words
 
 A council clerk receives a £1,248 invoice for grounds maintenance. A reminder arrives with a slightly different invoice number. Retyping both documents perfectly could still lead to a double payment.
@@ -33,7 +39,7 @@ The brief confirmed manual entry, hundreds of invoices a week and a duplicate pa
 | --- | --- |
 | How did the second copy arrive? | Check identical files, reformatted references and similar amounts on nearby dates. |
 | Where can a clerk confirm a payment has already been made? | Show earlier review records and their status. Only a ledger connection could confirm payment. |
-| Can an external AI service process supplier documents? | Use synthetic invoices for testing and keep new uploads off the public preview. |
+| Can an external AI service process supplier documents? | Use synthetic or fully redacted invoices only. New files send rendered pages to Nebius. |
 
 [Read the full decision record](docs/questions.md) for supplier identity, purchase orders, retention, tax and approval roles.
 
@@ -45,8 +51,8 @@ One clerk reviews one GBP invoice at a time. Both dates, line items and an expli
 
 | | [Public preview](https://smartdoc-invoice-review.vercel.app) | Local application |
 | --- | --- | --- |
-| Documents | Six synthetic examples | PDF, JPEG and PNG uploads plus the examples |
-| Extraction | Recorded Gemma responses | Live Nebius requests for new files, replay for identical examples |
+| Documents | PDF, JPEG and PNG uploads up to 4 MB plus six examples | PDF, JPEG and PNG uploads plus the examples |
+| Extraction | Live Nebius with shared limits and free example replay | Live Nebius requests for new files, replay for identical examples |
 | Review | Edit, check, approve, hold and export JSON | Same controls with persistent records |
 | History | In the current page until reload | Local SQLite database |
 
@@ -77,9 +83,11 @@ Open [localhost:5050](http://127.0.0.1:5050). All six examples work without cred
 > New files send rendered pages to Nebius and can incur charges. Local SQLite stores images, text and fields without encryption. Use fictional data only. There is no authentication, retention policy or connection to council payment records.
 
 <details>
-<summary><strong>Deploy the sample preview on Vercel</strong></summary>
+<summary><strong>Deploy and manage the public reviewer on Vercel</strong></summary>
 
-Import this repository at its root using the Other framework preset, or run `vercel --prod` from the root with an authenticated Vercel CLI. No model credentials are required. [vercel.json](vercel.json) runs the [static build](build-preview.mjs) and deploys a [stateless Python function](api/review.py). Only bundled sample names are accepted. The browser sends edited fields and its current example history to the function for validation. Reloading clears the page's records.
+Import the repository root using the Other framework preset. Link a dedicated private Vercel Blob store to production and set `BLOB_STORE_ID` to its store ID for Vercel OIDC access. Add `NEBIUS_API_KEY` as a sensitive production variable. Deploy with `vercel --prod`. Keep credentials out of the repository and browser. Without model credentials the examples still work.
+
+The [review function](api/review.py) checks edited fields and session history supplied by the browser. Decisions are for demonstration only. It does not write uploaded invoices or fields to Blob. The [quota module](quota.py) reserves private slots before each model request. Slot names use UTC windows and hourly pseudonyms for visitor addresses. If storage fails or two requests contend for a slot, extraction stops. Partial reservations can consume capacity. Change `HOURLY`, `DAILY` or `TOTAL` in quota.py and redeploy to adjust the limits. Keep the same store and prefix across deployments. The total cap does not reset at midnight. These limits bound request counts, not exact charges or other uses of the key.
 
 </details>
 
