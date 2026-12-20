@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node build-preview.mjs",
+  "outputDirectory": "public",
+  "functions": {
+    "api/review.py": { "includeFiles": "{samples/**,docs/results.json,reader.py,checks.py}" }
+  }
+}

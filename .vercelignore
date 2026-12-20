@@ -1,0 +1,12 @@
+work
+.deps
+.venv
+*.sqlite*
+.env*
+*.zip
+.ruff_cache
+__pycache__
+public
+app.py
+docs/claude.txt
+docs/codex.md

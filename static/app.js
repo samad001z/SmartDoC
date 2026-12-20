@@ -30,6 +30,7 @@ const amount = (v) =>
     ? Number(v).toLocaleString("en-GB", { minimumFractionDigits: 2 })
     : v;
 async function api(url, body) {
+  if (window.previewRequest) return window.previewRequest(url, body);
   const options = body
     ? { method: "POST", headers: { "X-Review": "1" }, body }
     : {};
@@ -273,6 +274,9 @@ $("upload").onclick = () =>
     () => load(null, $("file").files[0]),
     true,
   );
+if (window.previewRequest) {
+  $("upload").onclick = () => window.open("/demo.mp4", "_blank", "noopener");
+}
 async function save(action) {
   show(await api("/invoice/" + doc.id, { action, fields: doc.fields }));
   $("message").textContent =
