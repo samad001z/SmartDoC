@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SmartDoc · Invoice review</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong
+          ><svg width="32" height="32" viewBox="0 0 32 32">
+            <rect width="32" height="32" rx="9" fill="#106556" />
+            <path
+              d="M9 8h10l4 4v12H9z"
+              fill="none"
+              stroke="white"
+              stroke-width="2"
+            />
+            <path
+              d="m12 16 3 3 6-6"
+              stroke="#98f1c5"
+              stroke-width="2.5"
+              fill="none"
+            /></svg
+          >SmartDoc</strong
+        >
+        <button class="current" id="review">Review</button
+        ><button id="history">History</button><span class="spacer"></span
+        ><small>Westbridge City Council</small><b class="avatar">AP</b>
+      </nav>
+    </header>
+    <main>
+      <div class="heading">
+        <h1>Invoice review</h1>
+        <span class="spacer"></span
+        ><select aria-label="Load an example" id="examples">
+          <option value="">Try an example</option></select
+        ><button id="upload" class="primary">
+          <i data-icon="upload"></i>Upload invoice
+        </button>
+      </div>
+      <div id="message" role="status"></div>
+      <div id="panels">
+        <section class="viewer">
+          <div class="bar">
+            <i data-icon="file"></i><b id="filename"></b
+            ><span class="spacer"></span
+            ><button title="Zoom out" id="minus">−</button
+            ><span id="scale">100%</span
+            ><button title="Zoom in" id="plus">+</button
+            ><button title="Fit width" id="fit"><i data-icon="fit"></i></button>
+          </div>
+          <div class="paper"><img id="page" alt="Original invoice page" /></div>
+          <div class="pager">
+            <button id="prev" aria-label="Previous page">‹</button
+            ><span id="count"></span
+            ><button id="next" aria-label="Next page">›</button>
+          </div>
+        </section>
+        <section class="form">
+          <div class="bar">
+            <i data-icon="spark"></i>
+            <h2>Extracted data</h2>
+            <span class="spacer"></span><b id="badge"></b>
+          </div>
+          <div class="inner">
+            <div id="issues" aria-live="polite"></div>
+            <div class="row">
+              <h3>Invoice details</h3>
+              <span class="spacer"></span
+              ><button id="edit"><i data-icon="edit"></i>Edit fields</button>
+            </div>
+            <div id="fields"></div>
+            <div class="row">
+              <h3>Line items</h3>
+              <button id="add">+ Add row</button>
+            </div>
+            <div id="items"></div>
+            <div id="totals"></div>
+            <details>
+              <summary>Verification details</summary>
+              <div id="info"></div>
+            </details>
+          </div>
+          <footer>
+            <button id="export" title="Download JSON">
+              <i data-icon="download"></i>JSON</button
+            ><span class="spacer"></span><button id="hold">Hold</button
+            ><button id="approve" class="primary">
+              <i data-icon="check"></i>Approve
+            </button>
+          </footer>
+        </section>
+      </div>
+      <section id="list" hidden></section>
+    </main>
+    <dialog id="modal">
+      <form method="dialog">
+        <button class="close" aria-label="Close">×</button>
+      </form>
+      <h2 id="title"></h2>
+      <p id="notice"></p>
+      <input id="file" type="file" accept=".pdf,.png,.jpg,.jpeg" /><button
+        class="primary"
+        id="confirm"
+      ></button>
+    </dialog>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

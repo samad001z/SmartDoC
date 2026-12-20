@@ -1,0 +1,129 @@
+The Invoice That Almost Got Paid
+Level 1AssignedAbout 4-6 hours
+Due in2 days 15 hoursMonday, December 21 at 10:07 PM
+Note from the hiring team: Sent automatically after the AI interview.
+BriefSubmit
+Use AI. Attach your transcripts.
+ChatGPT, Claude, Gemini: all welcome. Share the chat (a share link or a file) with your submission so we can see how you worked with it. Your thinking matters more than what the AI wrote.
+The challenge
+The situation
+A city council's accounts team receives hundreds of supplier invoices a week as PDFs and scans. Staff retype them into the payment system, and mistakes slip through. Last month one invoice was paid twice.
+They want a small web tool that uses AI to read an invoice and produce structured data a clerk can trust.
+Your task
+Build a tool where a clerk uploads an invoice and sees the extracted fields (vendor, invoice number, dates, line items, totals). The clerk should be able to tell what is safe to approve and what needs a human look.
+You may use any AI tools, including coding agents. You are responsible for every line you submit.
+The council is a real customer with real constraints. Decide what you need to know, and write down the questions you would ask them. Where answers are missing, state your assumptions and carry on.
+Deploy it on free hosting if you can.
+What to submit
+
+GitHub repo with a README covering setup, design choices, assumptions and known limits
+Live link, or a short screen recording if deployment is not possible
+A 'Questions & Assumptions' note: the questions you would ask the council and what you assumed instead
+A verification log: 5+ test invoices (include messy ones), what the tool got wrong, and how you checked it
+
+How we'll look at it
+Each of these is scored from 1 to 4. No trick criteria: this is the whole list.
+
+Understanding the problem · Works out what is really needed, asks good questions, states assumptions
+Judgement · Makes sensible trade-offs and scopes the work well
+Execution · What was made works, and there is evidence that it works
+Communication · Explains clearly and honestly, including how AI was used
+
+Your README
+Copy template
+Use this structure so reviewers can follow your thinking quickly.
+
+# <Challenge name>: <Your name>
+## The problem, in my words
+## Questions I asked (and the answers), and questions I'd still ask
+## Assumptions I made
+## What I built and how to run it
+## How I checked it works
+## How I used AI tools
+## What I'd do next with more time
+## Demo: <link to a 3–5 minute video>
+
+ What I have understood from this assignment was that we need to create a dashboard where the clerk can review the invoices. Also, the structured format: structurally extracted, not duplicated, unduplicated invoices stored in a particular format on the right side of the dashboard, with citations, so that it could be easy to compare whether a particular invoice has already been paid or whether there is any problem. We can risk normal, good, or something like that.
+
+Here, the stack, what I have thought: the idea I have got after reading the whole problem statement was that we can use Tesseract OCR, PyPDF, and Python 3, the three libraries, to extract the information or the data from the invoices. Then we use SQLite to store them. Using SHA-256, we'll do hashing for them. Then, using an index composite key, we will try to use index hashing key, or maybe business key. It provides a unique index.
+
+Whenever the data is stored in a kind of tree-like structure, it will be easy for the lookup. Then we will use an index composite key to check the vendor details. Whenever we extract the information from a particular invoice, it will go through SHA-256 and 252, 56. Even some invoice checkups: whether the invoice is complete, fake, or authentic. Then we can use an AI model that can verify the details, or we can write some code for verification purposes that could compare the details and make sure each invoice is unique.
+
+Where your understanding is off
+
+1. You've made duplicate detection the whole project. It's one check out of several. The brief asks for two things: pull out the fields, and let the clerk "tell what is safe to approve and what needs a human look." The double payment is the story that sets up the problem. Most of the marks are for extraction you can trust and clear review signals.
+
+2. SHA-256 won't catch the duplicate that actually happened. A file hash only matches files that are identical byte for byte. In real life the supplier emails the invoice, then posts a paper copy that gets scanned, or sends a "reminder" PDF. Each of those has a different hash. Catching duplicates has to use business data:
+
+normalised vendor + normalised invoice number (INV-0042, inv 42 and 0042 should all match)
+a softer match too: same vendor + same total + dates within about 30 days, with "possible duplicate" as the result
+
+Keep the file hash only for the trivial case where the same file is uploaded twice.
+
+3. Drop the tree-structure and composite-key talk. SQLite already builds a B-tree for any index. Reviewers won't give marks for it, and writing it up as a design choice looks like padding. Also, a UNIQUE constraint would block the insert. You want the invoice flagged for the clerk, not rejected silently.
+
+4. Tesseract + PyPDF is the wrong main extractor for 4–6 hours. Tesseract gives you a pile of text with no structure, and line-item tables come out scrambled. Use a vision LLM that returns structured JSON against a fixed schema. Gemini Flash's free tier is enough. If the PDF has a text layer, read it with pdfplumber and use it to cross-check what the LLM extracted.
+
+5. "Use an AI to verify the AI" is the answer that loses you the Judgement score. A clerk can trust the result because the checks are plain, deterministic code:
+
+line items add up to the subtotal; subtotal + tax = total
+required fields are present (vendor, invoice number, date, total)
+the dates make sense (due date after issue date, no future dates)
+the LLM's total matches a total found in the raw PDF text
+the vendor is in a known-supplier list (fake that list with a small CSV)
+duplicate check (point 2)
+
+If every check passes, mark it Ready to approve. If any check fails, mark it Needs review and list the reasons in plain English, e.g. "Line items sum to £1,240 but total says £1,420." The tool never approves anything automatically. The clerk always clicks.
+
+6. Leave "fake or authentic" out of what you build. You can't verify authenticity from a PDF. Put it in the README under known limits and ask the council about it. One example: invoices where the supplier's bank details have changed are a classic fraud pattern.
+
+What you haven't planned for at all
+
+The marking is 1–4 on four criteria, and half of that (Understanding, Communication) comes from documents you haven't mentioned:
+
+Questions & Assumptions note
+Verification log: 5+ invoices, including messy ones (a skewed phone photo, a two-page invoice, a handwritten correction, a missing invoice number, a deliberate resend of the same invoice). For each one, record what the tool got wrong.
+The AI transcript: this chat counts, so keep using it.
+Do this today
+
+There's a "Questions? Ask us" box on the page, and they say good questions count. It's Saturday and they reply within a working day, so send questions now. Good ones:
+
+What payment system do the fields go into, and which fields does it need?
+Can invoice data be sent to a third-party AI API, or does it have to stay in the UK/EU under data protection rules?
+How did last month's duplicate happen: the same file twice, or a resent copy?
+Do invoices need to be matched against purchase orders?
+Is VAT always present, and in which currency?
+
+Whatever they don't answer becomes a stated assumption.
+
+Stack and schedule (due Mon 10:07 PM)
+
+Stack: Streamlit + Gemini Flash (JSON output) + pdfplumber + SQLite, deployed on Streamlit Community Cloud. State in the README that SQLite resets on free hosting.
+
+Sat: send the questions, make 6–8 test invoices, get extraction working
+Sun: validation checks, duplicate logic, review UI (PDF on the left, fields on the right, each check marked pass/fail), deploy
+Mon: verification log, README in their template, 3–5 min demo video
+
+I can scaffold the repo and generate the messy test invoices next. Which do you want first?
+
+What is another cost-free alternative for the Gemini Flash model instead of the Gemini Flash model? What is a free alternative we can use?
+
+You may not need one: Gemini Flash is already free. It's on Google AI Studio's free tier with no card, so it costs ₹0 for this assignment. The real catch is privacy, not price. On the free tier Google may use your prompts for training. That's fine for made-up test invoices, but it's exactly the kind of thing to raise as a council question and list in the README.
+
+If you still want another option:
+
+1. OpenRouter free models (best backup). You get one key, no card, and an OpenAI-style API. The catch is that the free list changes, so pin the exact model id. Pick a vision model with "VL" in the name, like a Qwen VL :free model, since invoices are images. dev
+
+2. Cloudflare Workers AI. It's free with a daily cap and has a vision model: Qwen3.8-27B was added in August 2026 and handles images and function calling, with a 262K context window. That's good enough for extracting invoices. kdnuggets
+
+3. Local: Ollama + Qwen2.5-VL 7B. It's completely free and nothing leaves your machine, which is the strongest answer to the council's data-protection concern. The downside is that you can't deploy it on free hosting, so you'd submit a screen recording instead of a live link. Mention it in the README as the production path.
+
+Skip these:
+
+Groq: it's fast, but vision support is thin. One source says Groq deprecated llama-4-scout in June 2026, which was its main vision model. hackernoon
+GitHub Models: retired in July 2026. decodethefuture
+Mistral OCR: very good at invoices, but sources disagree on whether there's still a free API. One says Mistral dropped its free API. Don't build on it with 2.5 days left. agentpedia
+
+What I'd do: keep Gemini Flash as the main extractor. Put it behind one extract(file) -> InvoiceJSON function, and fall back to an OpenRouter free vision model when you hit a rate limit or error. That's around 20 extra lines, and "free tiers fail, so I added a fallback" is the kind of trade-off they score under Judgement.
+
+

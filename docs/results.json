@@ -1,0 +1,214 @@
+{
+  "4f3bfd3d7454adcb46a28553f7d1773453534a42a322772dc480a4d4e7251e3c": {
+    "name": "01-Alder.pdf",
+    "model": "google/gemma-3-27b-it",
+    "fields": {
+      "vendor": "Alder & Co",
+      "number": "INV-0042",
+      "issued": "2026-05-31",
+      "due": "2026-06-30",
+      "currency": "GBP",
+      "items": [
+        {
+          "description": "Grounds maintenance",
+          "qty": "4",
+          "price": "150.00",
+          "amount": "600.00"
+        },
+        {
+          "description": "Hedge trimming",
+          "qty": "5",
+          "price": "64.00",
+          "amount": "320.00"
+        },
+        {
+          "description": "Green waste collection",
+          "qty": "2",
+          "price": "60.00",
+          "amount": "120.00"
+        }
+      ],
+      "subtotal": "1040.00",
+      "tax": "208.00",
+      "total": "1248.00",
+      "warnings": []
+    }
+  },
+  "4b8c5136766b2236041f910f65e2d84ba494dd5c54ced9640685aaadcaa7244f": {
+    "name": "02-Resent.pdf",
+    "model": "google/gemma-3-27b-it",
+    "fields": {
+      "vendor": "Alder & Co",
+      "number": "inv 42",
+      "issued": "2026-05-31",
+      "due": "2026-06-30",
+      "currency": "GBP",
+      "items": [
+        {
+          "description": "Grounds maintenance",
+          "qty": "4",
+          "price": "150.00",
+          "amount": "600.00"
+        },
+        {
+          "description": "Hedge trimming",
+          "qty": "5",
+          "price": "64.00",
+          "amount": "320.00"
+        },
+        {
+          "description": "Green waste collection",
+          "qty": "2",
+          "price": "60.00",
+          "amount": "120.00"
+        }
+      ],
+      "subtotal": "1040.00",
+      "tax": "208.00",
+      "total": "1248.00",
+      "warnings": []
+    }
+  },
+  "a388d53cc0f181fc0ce202b33bb763561c34aba6e410a586be60c937571b93dd": {
+    "name": "03-Missing-number.pdf",
+    "model": "google/gemma-3-27b-it",
+    "fields": {
+      "vendor": "Alder & Co",
+      "number": "Invoice no.",
+      "issued": "2026-05-31",
+      "due": "2026-06-30",
+      "currency": "GBP",
+      "items": [
+        {
+          "description": "Grounds maintenance",
+          "qty": "4",
+          "price": "150.00",
+          "amount": "600.00"
+        },
+        {
+          "description": "Hedge trimming",
+          "qty": "5",
+          "price": "64.00",
+          "amount": "320.00"
+        },
+        {
+          "description": "Green waste collection",
+          "qty": "2",
+          "price": "60.00",
+          "amount": "120.00"
+        }
+      ],
+      "subtotal": "1040.00",
+      "tax": "208.00",
+      "total": "1248.00",
+      "warnings": []
+    }
+  },
+  "c4dc6852a4b213a71851ddc11e13dec201412e6955c0b446c3b18fb21c42db60": {
+    "name": "04-Wrong-total.pdf",
+    "model": "google/gemma-3-27b-it",
+    "fields": {
+      "vendor": "Alder & Co",
+      "number": "INV-0081",
+      "issued": "2026-05-31",
+      "due": "2026-06-30",
+      "currency": "GBP",
+      "items": [
+        {
+          "description": "Grounds maintenance",
+          "qty": "4",
+          "price": "150.00",
+          "amount": "600.00"
+        },
+        {
+          "description": "Hedge trimming",
+          "qty": "5",
+          "price": "64.00",
+          "amount": "320.00"
+        },
+        {
+          "description": "Green waste collection",
+          "qty": "2",
+          "price": "60.00",
+          "amount": "120.00"
+        }
+      ],
+      "subtotal": "1040.00",
+      "tax": "208.00",
+      "total": "1428.00",
+      "warnings": []
+    }
+  },
+  "971c8a9d7a620d554f9ec79715e821e53651b4df48b9183b5a491e9ddbc7a6c7": {
+    "name": "05-Two-pages.pdf",
+    "model": "google/gemma-3-27b-it",
+    "fields": {
+      "vendor": "Birch Services",
+      "number": "B-213",
+      "issued": "2026-05-31",
+      "due": "2026-06-30",
+      "currency": "GBP",
+      "items": [
+        {
+          "description": "Grounds maintenance",
+          "qty": "4",
+          "price": "150.00",
+          "amount": "600.00"
+        },
+        {
+          "description": "Hedge trimming",
+          "qty": "5",
+          "price": "64.00",
+          "amount": "320.00"
+        },
+        {
+          "description": "Green waste collection",
+          "qty": "2",
+          "price": "60.00",
+          "amount": "120.00"
+        }
+      ],
+      "subtotal": "1040.00",
+      "tax": "208.00",
+      "total": "1248.00",
+      "warnings": [
+        "Invoice is split across two pages."
+      ]
+    }
+  },
+  "229a421aa9564f65b60db0084fd12766d05c054fc84b78ae8d4159797c695b35": {
+    "name": "06-Skewed.jpg",
+    "model": "google/gemma-3-27b-it",
+    "fields": {
+      "vendor": "Alder & Co",
+      "number": "INV-0097",
+      "issued": "2026-05-31",
+      "due": "2026-05-12",
+      "currency": "GBP",
+      "items": [
+        {
+          "description": "Grounds maintenance",
+          "qty": "4",
+          "price": "150.00",
+          "amount": "600.00"
+        },
+        {
+          "description": "Hedge trimming",
+          "qty": "5",
+          "price": "64.00",
+          "amount": "320.00"
+        },
+        {
+          "description": "Green waste collection",
+          "qty": "2",
+          "price": "60.00",
+          "amount": "120.00"
+        }
+      ],
+      "subtotal": "1040.00",
+      "tax": "208.00",
+      "total": "1248.00",
+      "warnings": []
+    }
+  }
+}
